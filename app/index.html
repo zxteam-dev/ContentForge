@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ContentForge - AI Marketing Builder</title>
+    <meta name="description" content="Генератор маркетингового контента на основе ИИ: названия, УТП, посты, реклама и SEO за секунды.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Анимированный фоновый градиент + зерно -->
+    <div class="bg-glow"></div>
+    <div class="noise-overlay"></div>
+
+    <div class="app-container">
+        <header class="hero-section">
+            <div class="brand-title">
+                <h1><span class="gradient-text">C</span>ontent<span class="gradient-text-y">F</span>orge</h1>
+                <p class="tagline">Куйте контент, который продаёт. <br class="hidden sm:block">Мгновенный маркетинговый арсенал.</p>
+            </div>
+        </header>
+
+        <div class="input-card glass-morph">
+            <div class="input-header">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span>Опишите идею, продукт или услугу</span>
+            </div>
+            <textarea id="promptInput" rows="3" class="smart-textarea" placeholder="Например: Онлайн-школа английского для IT-специалистов с геймификацией и живыми разговорами с носителями..."></textarea>
+            <button id="generateButton" class="forge-button">
+                <span class="btn-text">Сгенерировать контент</span>
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <div class="btn-shine"></div>
+            </button>
+            <div class="input-hint">
+                <i class="fa-regular fa-lightbulb"></i> 
+                <span>Чем подробнее опишете УТП и аудиторию, тем мощнее результат</span>
+            </div>
+        </div>
+
+        <!-- Лоадер с креативной анимацией -->
+        <div id="loaderOverlay" class="loader-container hidden">
+            <div class="forge-loader">
+                <div class="loader-ring"></div>
+                <div class="loader-icon">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+            </div>
+            <p class="loader-text">ИИ куёт маркетинговые блоки...</p>
+            <p class="loader-sub">Анализ запроса, генерация уникальных идей и структурирование</p>
+        </div>
+
+        <!-- Результаты: динамическая сетка, будет заполняться JS -->
+        <div id="resultsGrid" class="results-grid hidden"></div>
+
+        <!-- Футер с копирайтом и ссылкой на API Groq -->
+        <footer class="footer-section">
+            <div class="footer-line"></div>
+            <div class="footer-content">
+                <div class="footer-ai">
+                    <i class="fa-solid fa-microchip"></i> Работает на Llama 3.3 70B 
+                </div>
+                <div class="footer-copy">
+                    © 2026 ContentForge | Dev by <a href="https://zxteam.ahpc.dev" style="margin-right: 5px ; color: #4f46e5">ZXTeam</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast-уведомление -->
+    <div id="toastMessage" class="toast-notification hidden">
+        <i class="fa-regular fa-copy"></i> Скопировано в буфер!
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
